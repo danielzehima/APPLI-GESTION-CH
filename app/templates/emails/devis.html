@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <p>Bonjour,</p>
+
+  <p>
+    Veuillez trouver ci-joint le devis
+    <strong>#{{ devis.id }}</strong>
+    émis par <strong>{{ devis.entreprise.nom }}</strong>.
+  </p>
+
+  <p>
+    Montant total : <strong>{{ devis.montant }} XOF</strong>
+  </p>
+
+  <p>
+    Nous restons à votre disposition.
+  </p>
+
+  <p>
+    Cordialement,<br>
+    {{ devis.entreprise.nom }}
+  </p>
+</body>
+</html>

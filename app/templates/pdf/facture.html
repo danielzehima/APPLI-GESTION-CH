@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+</head>
+<body>
+
+<h1>FACTURE</h1>
+
+<p><strong>Numéro :</strong> {{ facture.numero }}</p>
+<p><strong>Date :</strong> {{ facture.date_emission.strftime('%d/%m/%Y') }}</p>
+
+<hr>
+
+<p><strong>Client :</strong> {{ facture.devis.client }}</p>
+<p><strong>Montant payé :</strong> {{ facture.montant }} XOF</p>
+
+<p>
+  Cette facture fait suite au devis n°{{ facture.devis.id }}.
+</p>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Description</th>
+      <th>Qté</th>
+      <th>PU</th>
+      <th>TVA</th>
+      <th>Total TTC</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for ligne in facture.lignes %}
+    <tr>
+      <td>{{ ligne.description }}</td>
+      <td>{{ ligne.quantite }}</td>
+      <td>{{ ligne.prix_unitaire }}</td>
+      <td>{{ ligne.tva }}%</td>
+      <td>
+        {{ (ligne.quantite * ligne.prix_unitaire) *
+           (1 + ligne.tva / 100) }}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</body>
+</html>

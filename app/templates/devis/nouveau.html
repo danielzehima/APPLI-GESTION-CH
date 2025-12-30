@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Nouveau devis</h1>
+
+<form method="post" class="card p-4 shadow-sm">
+
+  <div class="mb-3">
+    <label class="form-label">Client</label>
+    <input class="form-control" name="client" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Montant</label>
+    <input type="number" class="form-control" name="montant" required>
+  </div>
+
+  <button class="btn btn-primary">
+    Créer le devis
+  </button>
+</form>
+{% endblock %}

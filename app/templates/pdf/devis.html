@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="pdf_base.css">
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="logo">
+            {% if devis.entreprise.logo %}
+            <img src="{{ logo_path }}">
+            {% else %}
+            <strong>AfriFacture</strong>
+            {% endif %}
+        </div>
+
+        <div class="company">
+            <strong>{{ devis.entreprise.nom }}</strong><br>
+            {{ devis.entreprise.adresse or "" }}<br>
+            {{ devis.entreprise.email or "" }}
+        </div>
+    </div>
+
+
+    <div class="title">
+        DEVIS N° {{ devis.id }}
+    </div>
+
+    <div class="info">
+        <p><strong>Client :</strong> {{ devis.client }}</p>
+        <p><strong>Date :</strong> {{ devis.date_creation.strftime('%d/%m/%Y') }}</p>
+        <p><strong>État :</strong> {{ devis.etat }}</p>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Montant</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ devis.description or "Prestation" }}</td>
+                <td>{{ devis.montant }} XOF</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total">
+        <strong>Total :</strong> {{ devis.montant }} XOF
+    </div>
+
+    <div class="footer">
+        Merci pour votre confiance – Document généré automatiquement
+    </div>
+    {% if devis.entreprise.signature %}
+    <div class="signature">
+        <img src="{{ signature_path }}">
+        <div class="label">
+            Signature & cachet
+        </div>
+    </div>
+    {% endif %}
+
+</body>
+
+</html>

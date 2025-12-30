@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Tableau de bord</h1>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Chiffre d'affaires</h6>
+                <h4>{{ stats.chiffre_affaires }} XOF</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Montant en attente</h6>
+                <h4>{{ stats.montant_en_attente }} XOF</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Devis</h6>
+                <h4>{{ stats.total_devis }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <h5>Exports</h5>
+
+        <a class="btn btn-outline-primary me-2" href="{{ url_for('export.factures_csv') }}">
+            ⬇️ Factures (CSV)
+        </a>
+
+        <a class="btn btn-outline-success" href="{{ url_for('export.factures_excel') }}">
+            ⬇️ Factures (Excel)
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Factures</h6>
+                <h4>{{ stats.total_factures }}</h4>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
